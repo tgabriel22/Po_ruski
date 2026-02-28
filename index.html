@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>По-Русски</title>
+    <meta name="description"
+        content="По-Русски — проект для школьников (ОГЭ/ЕГЭ) и иностранцев: русский язык, литература, разговорная практика." />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <!-- Top bar -->
+    <header class="topbar">
+        <a class="brand" href="#top" aria-label="На главную">
+            <span class="brand__dot" aria-hidden="true"></span>
+            <span class="brand__text">По-Русски</span>
+        </a>
+
+        <nav class="topbar__links" aria-label="Быстрая навигация">
+            <a href="#about">Обо мне</a>
+            <a href="#goals">Цели</a>
+            <a href="#project">Проект</a>
+            <a href="#contact">Контакты</a>
+        </nav>
+
+        <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <!-- Side menu overlay -->
+    <div class="overlay" id="menuOverlay" hidden></div>
+
+    <!-- Side menu -->
+    <aside class="sidemenu" id="sideMenu" aria-label="Боковое меню" hidden>
+        <div class="sidemenu__header">
+            <div class="sidemenu__title">Меню</div>
+            <button class="iconBtn" id="closeMenuBtn" aria-label="Закрыть меню">✕</button>
+        </div>
+
+        <div class="sidemenu__content">
+            <a class="sidemenu__link" href="#top" data-close-menu>Главная</a>
+            <a class="sidemenu__link" href="#about" data-close-menu>Обо мне</a>
+            <a class="sidemenu__link" href="#goals" data-close-menu>Цели проекта</a>
+            <a class="sidemenu__link" href="#project" data-close-menu>Что внутри проекта</a>
+            <a class="sidemenu__link" href="#contact" data-close-menu>Сотрудничество и контакты</a>
+
+            <div class="sidemenu__divider"></div>
+
+            <button class="sidemenu__link sidemenu__link--btn" id="selfStudyBtn" type="button">
+                Самостоятельное обучение
+                <span class="chev" aria-hidden="true">›</span>
+            </button>
+
+            <a class="sidemenu__link" href="https://t.me/litva4" target="_blank" rel="noopener noreferrer">
+                Индивидуальные занятия
+                <span class="ext" aria-hidden="true">↗</span>
+            </a>
+
+            <a class="sidemenu__link" href="https://t.me/rus_speaking_club" target="_blank" rel="noopener noreferrer">
+                Разговорный клуб
+                <span class="ext" aria-hidden="true">↗</span>
+            </a>
+        </div>
+
+        <div class="sidemenu__footer">
+            <small>© <span id="year"></span> По-Русски</small>
+        </div>
+    </aside>
+
+    <!-- Modal: Self-study links -->
+    <div class="modal" id="selfStudyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+        <div class="modal__card">
+            <div class="modal__header">
+                <div class="modal__title" id="modalTitle">Самостоятельное обучение</div>
+                <button class="iconBtn" id="closeModalBtn" aria-label="Закрыть окно">✕</button>
+            </div>
+
+            <p class="modal__text">
+                Выберите направление — откроется Telegram-канал/приглашение.
+            </p>
+
+            <div class="modal__grid">
+                <a class="modal__link" href="https://t.me/+nTCxI-fKDBI1MWJi" target="_blank" rel="noopener noreferrer">
+                    ОГЭ — Русский язык
+                </a>
+                <a class="modal__link" href="https://t.me/+k5swUtCXgn5hM2Iy" target="_blank" rel="noopener noreferrer">
+                    ОГЭ — Литература
+                </a>
+                <a class="modal__link" href="https://t.me/+0EaQ-3GX400zMDli" target="_blank" rel="noopener noreferrer">
+                    ЕГЭ — Русский язык
+                </a>
+                <a class="modal__link" href="https://t.me/+HbJzdBUCMbY0Y2Qy" target="_blank" rel="noopener noreferrer">
+                    ЕГЭ — Литература
+                </a>
+            </div>
+
+            <div class="modal__actions">
+                <button class="btn btn--ghost" id="modalBackBtn" type="button">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main -->
+    <main id="top">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container hero__wrap">
+                <div class="hero__left">
+                    <div class="pill">
+                        <span class="pill__dot" aria-hidden="true"></span>
+                        <span>Для школьников и иностранцев</span>
+                    </div>
+
+                    <h1 class="hero__title">По-Русски</h1>
+
+                    <p class="hero__subtitle">
+                        <span class="type" id="typedText"></span><span class="cursor" aria-hidden="true">|</span>
+                    </p>
+
+                    <div class="hero__cta">
+                        <!-- <a class="btn" href="#goals">Посмотреть цели</a> -->
+                        <a class="btn primary" href="https://t.me/litva4" target="_blank" rel="noopener noreferrer">
+                            Консультации
+                        </a>
+                        <button class="btn btn--ghost" id="miniTestBtn" type="button">
+                            Мини-тест уровня (скоро)
+                        </button>
+                    </div>
+
+                    <p class="hero__note">
+                        Подготовка к <b>ОГЭ/ЕГЭ</b> по русскому языку и литературе + русский язык для иностранцев:
+                        грамматика, лексика, культура, разговорная практика.
+                    </p>
+                </div>
+
+                <!-- <div class="hero__right">
+                    <div class="heroCard">
+                        <div class="heroCard__top">
+                            <div class="heroCard__avatar" aria-hidden="true"></div>
+                            <div>
+                                <div class="heroCard__name">Алёна</div>
+                                <div class="heroCard__role">Репетитор • Русский язык • Литература</div>
+                            </div>
+                        </div>
+
+                        <ul class="heroCard__list">
+                            <li>ОГЭ/ЕГЭ: системная подготовка по авторской программе</li>
+                            <li>Повышение успеваемости и уверенности</li>
+                            <li>Русский для иностранцев: грамматика и практика речи</li>
+                        </ul>
+
+                        <div class="heroCard__actions">
+                            <a class="btn btn--small" href="#contact">Связаться</a>
+                            <a class="btn btn--ghost btn--small" href="https://t.me/litva4" target="_blank"
+                                rel="noopener noreferrer">
+                                Telegram ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="floatBadge floatBadge--a" aria-hidden="true">ОГЭ / ЕГЭ</div>
+                    <div class="floatBadge floatBadge--b" aria-hidden="true">Грамматика</div>
+                    <div class="floatBadge floatBadge--c" aria-hidden="true">Разговорный клуб</div>
+                </div> -->
+                <div class="hero__right">
+                    <div class="heroCard">
+                        <div class="heroCard__top">
+                            <div class="heroCard__avatar" aria-hidden="true"></div>
+                            <div>
+                                <div class="heroCard__name">Алёна</div>
+                                <div class="heroCard__role">Репетитор • Русский язык • Литература</div>
+                            </div>
+                        </div>
+
+                        <ul class="heroCard__list">
+                            <li>ОГЭ/ЕГЭ: системная подготовка по авторской программе</li>
+                            <li>Повышение успеваемости и уверенности</li>
+                            <li>Русский для иностранцев: грамматика и практика речи</li>
+                        </ul>
+
+                        <div class="heroCard__actions">
+                            <a class="btn btn--small" href="#contact">Связаться</a>
+                            <a class="btn btn--ghost btn--small" href="https://t.me/litva4" target="_blank"
+                                rel="noopener noreferrer">
+                                Telegram ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="section" id="about">
+            <div class="container grid2">
+                <div>
+                    <h2 class="section__title">Обо мне</h2>
+                    <p class="section__text">
+                        Меня зовут <b>Алёна</b>. Я репетитор по подготовке школьников к выпускным экзаменам
+                        (<b>ОГЭ/ЕГЭ</b>) по русскому языку и литературе по самостоятельно разработанной программе.
+                    </p>
+                    <p class="section__text">
+                        Также я помогаю иностранцам изучать русский язык: объясняю грамматику простыми словами,
+                        расширяю лексику и развиваю навык общения.
+                    </p>
+
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat__num">5+</div>
+                            <div class="stat__label">лет опыта 🎖</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat__num">100+</div>
+                            <div class="stat__label">учеников</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat__num">∞</div>
+                            <div class="stat__label">занятий 👩🏻‍🏫📚</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="aboutMedia">
+                    <!-- Заменишь фон на реальное фото, когда будет -->
+                    <div class="aboutMedia__photo" aria-label="Фото преподавателя (плейсхолдер)"></div>
+                    <div class="aboutMedia__hint">Фото можно заменить позже</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Goals -->
+        <section class="section section--alt" id="goals">
+            <div class="container">
+                <h2 class="section__title">Цели проекта</h2>
+                <p class="section__lead">
+                    Два направления — две аудитории. Формат: понятные шаги, регулярная практика и поддержка.
+                </p>
+
+                <div class="audienceGrid">
+                    <div class="audience">
+                        <div class="audience__head">
+                            <h3>Для родных школьников</h3>
+                            <span class="tag">ОГЭ / ЕГЭ</span>
+                        </div>
+
+                        <div class="cards">
+                            <article class="card">
+                                <h4>Подготовка к ОГЭ/ЕГЭ</h4>
+                                <p>Русский язык и литература по авторской программе: системно и без хаоса.</p>
+                            </article>
+                            <article class="card">
+                                <h4>Повышение успеваемости</h4>
+                                <p>Закрываем пробелы, учимся писать и анализировать тексты, растим уверенность.</p>
+                            </article>
+                            <article class="card">
+                                <h4>Практика и разбор ошибок</h4>
+                                <p>Регулярные тренировки, разбор сочинений/заданий и понятная обратная связь.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <div class="audience">
+                        <div class="audience__head">
+                            <h3>Для иностранцев</h3>
+                            <span class="tag">RUS</span>
+                        </div>
+
+                        <div class="cards">
+                            <article class="card">
+                                <h4>Изучить русскую грамматику</h4>
+                                <p>Понятные объяснения, схемы и практика в речи.</p>
+                            </article>
+                            <article class="card">
+                                <h4>Узнать новую лексику</h4>
+                                <p>Слова и выражения для жизни, учёбы и работы + закрепление.</p>
+                            </article>
+                            <article class="card">
+                                <h4>Познакомиться с культурой</h4>
+                                <p>Контекст, тексты, традиции и примеры “как говорят на самом деле”.</p>
+                            </article>
+                            <article class="card">
+                                <h4>Научиться общаться по-русски правильно</h4>
+                                <p>Диалоги, темы, исправление типичных ошибок, уверенность в разговоре.</p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project content -->
+        <section class="section" id="project">
+            <div class="container">
+                <h2 class="section__title">Проект «По-Русски» — это</h2>
+                <p class="section__lead">Структура проекта уже сейчас (а позже можно расширять).</p>
+
+                <div class="split">
+                    <div class="panel">
+                        <div class="panel__head">
+                            <h3>Для школьников</h3>
+                            <span class="tag tag--soft">подготовка</span>
+                        </div>
+
+                        <ul class="checklist">
+                            <li><span class="check">✓</span> Консультации</li>
+                            <li><span class="check">✓</span> Индивидуальные занятия</li>
+                            <li><span class="check">✓</span> Полезные материалы для самостоятельной подготовки к ОГЭ/ЕГЭ
+                            </li>
+                        </ul>
+
+                        <div class="panel__actions">
+                            <button class="btn btn--ghost" id="openSelfStudyFromBlock" type="button">
+                                Открыть “Самостоятельное обучение”
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel__head">
+                            <h3>Для иностранцев</h3>
+                            <span class="tag tag--soft">practice</span>
+                        </div>
+
+                        <ul class="checklist">
+                            <li><span class="check">✓</span> Индивидуальные занятия</li>
+                            <li><span class="check">✓</span> Разговорный клуб</li>
+                        </ul>
+
+                        <div class="panel__actions">
+                            <a class="btn" href="https://t.me/rus_speaking_club" target="_blank"
+                                rel="noopener noreferrer">
+                                Перейти в разговорный клуб ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cooperation / Contact -->
+        <section class="section section--alt" id="contact">
+            <div class="container">
+                <h2 class="section__title">Сотрудничество и контакты</h2>
+
+                <div class="contactCard">
+                    <div>
+                        <h3 class="contactCard__title">Давайте обсудим формат</h3>
+                        <p class="contactCard__text">
+                            Напишите, кто вы и какая цель: ОГЭ/ЕГЭ, повышение успеваемости или русский для иностранцев.
+                        </p>
+
+                        <div class="contactCard__actions">
+                            <a class="btn" href="mailto:yelena.litovka@inbox.ru">yelena.litovka@inbox.ru</a>
+                            <a class="btn btn--ghost" href="https://t.me/litva4" target="_blank"
+                                rel="noopener noreferrer">
+                                Telegram ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contactCard__mini">
+                        <div class="miniInfo">
+                            <div class="miniInfo__label">Email</div>
+                            <div class="miniInfo__value">yelena.litovka@inbox.ru</div>
+                        </div>
+                        <div class="miniInfo">
+                            <div class="miniInfo__label">Проект</div>
+                            <div class="miniInfo__value">По-Русски</div>
+                        </div>
+                        <div class="miniInfo">
+                            <div class="miniInfo__label">Аудитория</div>
+                            <div class="miniInfo__value">Школьники / Иностранцы</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div>© <span id="yearFooter"></span> «По-Русски». Все права защищены.</div>
+            <a class="toTop" href="#top">Наверх ↑</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
